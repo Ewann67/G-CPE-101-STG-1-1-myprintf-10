@@ -9,9 +9,17 @@ int my_nbrlen(int nbr)
 {
     int cmpt = 0;
 
-    while (nbr > 1){
+    if (nbr == 0)
+        return 1;
+    if (nbr < 0)
+        nbr = -nbr;
+    while (nbr != 0) {
         nbr = nbr / 10;
         cmpt++;
     }
     return cmpt;
+}
+int main(void)
+{
+    printf("%d", my_nbrlen(55.2));
 }
