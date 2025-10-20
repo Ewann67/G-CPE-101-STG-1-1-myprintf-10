@@ -8,17 +8,11 @@
 #ifndef MY_H
     #define MY_H
 void my_putchar(char c);
-void my_putchar1(char c);
-void my_putchar2(char c);
-void my_putchar5(char c);
 int my_isneg(int nb);
 int my_put_nbr(int nb);
 void my_swap(int *a, int *b);
 int my_putstr(char const *str);
 int my_strlen(char const *str);
-int my_strlen1(char const *str);
-int my_strlen2(char const *str);
-int my_strlen3(char const *str);
 int my_getnbr(char *str);
 void my_sort_int_array(int *tab, int size);
 int my_compute_power_it(int nb, int p);
@@ -48,6 +42,6 @@ char *int_to_char(int nbr);
 char *int_to_string(int nbr);
 int my_nbrlen(int nbr);
 int my_pow(int nbr, int expo);
-void my_putfloat(float nb);
+void my_putfloat(double nb);
 void my_put_scientist(float nbr);
 #endif

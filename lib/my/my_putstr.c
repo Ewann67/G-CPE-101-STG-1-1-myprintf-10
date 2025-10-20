@@ -6,16 +6,12 @@
 */
 
 #include <unistd.h>
-
-void my_putchar1(char c)
-{
-    write(1, &c, 1);
-}
+#include "my.h"
 
 int my_putstr(char const *str)
 {
     for (int i = 0; str[i] != '\0'; i++){
-        my_putchar1(str[i]);
+        my_putchar(str[i]);
     }
     return (0);
 }

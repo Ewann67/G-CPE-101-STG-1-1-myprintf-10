@@ -5,20 +5,12 @@
 ** task03
 */
 
-int my_strlen1(char const *str)
-{
-    int x = 0;
-
-    for (int i = 0; str[i] != '\0'; i++) {
-        x++;
-    }
-    return x;
-}
+#include "my.h"
 
 char *my_revstr(char *str)
 {
     char temp;
-    int i = my_strlen1(str);
+    int i = my_strlen(str);
 
     if (i <= 1) {
         return str;

@@ -6,20 +6,11 @@
 */
 
 #include <unistd.h>
-
-int my_strlen2(char const *str)
-{
-    int x = 0;
-
-    for (int i = 0; str[i] != '\0'; i++){
-        x++;
-    }
-    return x;
-}
+#include "my.h"
 
 char *my_strcat(char *dest, char const *src)
 {
-    int l = my_strlen2(dest);
+    int l = my_strlen(dest);
 
     for (int i = 0; src[i] != '\0'; i++) {
         dest[l + i] = src[i];
