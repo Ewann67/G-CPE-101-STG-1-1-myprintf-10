@@ -28,23 +28,39 @@ static int digit_verif(int digit)
     return digit;
 }
 
-void my_putfloat(float nb)
+static int frac_cmpt(double nb)
+{
+    int cmpt = 0;
+
+    while ((long int)nb != nb){
+        nb *= 10;
+        cmpt++;
+    }
+    if (cmpt == 13)
+        cmpt = 6;
+    return cmpt;
+}
+
+void my_putfloat(double nb)
 {
     int precision = 6;
-    int entier = (int)nb;
-    float frac = nb - (int)nb;
-    const float TOL = 1e-6f;
+    double frac = (nb - (int)nb) + 1e-6f;
     int digit = 0;
+    int cmpt = frac_cmpt(nb + 1);
 
     nb = negverif(nb);
-    my_put_nbr(entier);
+    my_put_nbr((int)nb);
     my_putchar('.');
     if (frac < 0.0f)
         frac = -frac;
     for (int i = 0; i < precision; ++i) {
-        frac *= 10.0f;
-        digit = (int)(frac + TOL);
-        digit = digit_verif(digit);
-        frac -= (float)digit;
+        if (i <= cmpt){
+            frac *= 10.0f;
+            digit = (int)(frac);
+            digit = digit_verif(digit);
+            frac -= (double)digit;
+            continue;
+        }
+        my_putchar('0');
     }
 }
