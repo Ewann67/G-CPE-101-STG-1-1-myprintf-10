@@ -35,6 +35,12 @@ SRC	=	my_compute_power_rec.c	\
 		my_strstr.c	\
 		my_strupcase.c	\
 		my_swap.c	\
+		int_to_char.c	\
+		int_to_string.c	\
+		my_pow.c	\
+		my_nbrlen.c	\
+		my_put_scientist.c	\
+		my_putfloat.c	\
 
 OBJ	=	$(SRC:.c=.o)
 
