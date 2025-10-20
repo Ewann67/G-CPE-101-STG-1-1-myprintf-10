@@ -19,7 +19,3 @@ int my_nbrlen(int nbr)
     }
     return cmpt;
 }
-int main(void)
-{
-    printf("%d", my_nbrlen(55.2));
-}

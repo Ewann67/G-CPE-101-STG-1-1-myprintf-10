@@ -6,19 +6,10 @@
 */
 
 #include <stdio.h>
+#include <stdlib.h>
 #include "include/my.h"
 
-/*
-** EPITECH PROJECT, 2025
-** intstring
-** File description:
-** intstring
-*/
-
-#include <stdlib.h>
-#include <stdio.h>
-
-int my_nbrlen(int nbr)
+static int my_nbrlen(int nbr)
 {
     int cmpt = 0;
 
@@ -33,13 +24,14 @@ int my_nbrlen(int nbr)
     return cmpt;
 }
 
-char int_to_char(int nbr)
+static char *int_to_char(int nbr)
 {
     int negative = (nbr < 0);
     int len = my_nbrlen(nbr);
     char *str = malloc(len + negative + 1);
-    char str1;
 
+    if (!str)
+        return NULL;
     str[len + negative] = '\0';
     if (nbr < 0)
         nbr = -nbr;
@@ -49,43 +41,45 @@ char int_to_char(int nbr)
     }
     if (negative)
         str[0] = '-';
-    str1 = str[0];
-    return str1;
+    return str;
 }
 
-float negverif(float nb)
+static float negverif(float nb)
 {
-    if (nb < 0){
+    if (nb < 0.0f){
         nb = -nb;
         my_putchar('-');
     }
     return nb;
 }
 
-void my_putfloat(float nb)
+static int digit_verif(int digit)
 {
-    int cmpt = 0;
-    char *decimal;
-    int nbentier = 0;
-
-    nb = negverif(nb);
-    while ((int)nb != nb){
-        nb = nb * 10;
-        cmpt++;
-    }
-    decimal = malloc(sizeof(char) + cmpt + 2);
-    decimal[cmpt + 2] = '\0';
-    nbentier = (int)nb;
-    for (int i = 0; i < cmpt; i++){
-        decimal[i] = int_to_char(nbentier % 10);
-        nbentier = nbentier / 10;
-    }
-    my_put_nbr(nbentier);
-    my_putchar('.');
-    my_putstr(decimal);
+    if (digit < 0)
+        digit = 0;
+    if (digit > 9)
+        digit = 9;
+    my_putchar('0' + digit);
+    return digit;
 }
 
-int main(void)
+void my_putfloat(float nb)
 {
-    my_putfloat(-1074.858582);
+    int precision = 6;
+    int entier = (int)nb;
+    float frac = nb - (int)nb;
+    const float TOL = 1e-6f;
+    int digit = 0;
+
+    nb = negverif(nb);
+    my_put_nbr(entier);
+    my_putchar('.');
+    if (frac < 0.0f)
+        frac = -frac;
+    for (int i = 0; i < precision; ++i) {
+        frac *= 10.0f;
+        digit = (int)(frac + TOL);
+        digit = digit_verif(digit);
+        frac -= (float)digit;
+    }
 }
