@@ -7,7 +7,7 @@
 
 #include <stdio.h>
 #include <stdlib.h>
-#include "../../include/my.h"
+#include "my.h"
 
 char *int_to_char(int nbr)
 {

@@ -44,4 +44,10 @@ int my_showstr(char const *str);
 int my_showmem(char const *str, int size);
 char *my_strcat(char *dest, char const *src);
 char *my_strncat(char *dest, char const *src, int nb);
+char *int_to_char(int nbr);
+char *int_to_string(int nbr);
+int my_nbrlen(int nbr);
+int my_pow(int nbr, int expo);
+void my_putfloat(float nb);
+void my_put_scientist(float nbr);
 #endif

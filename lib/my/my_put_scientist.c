@@ -6,7 +6,7 @@
 */
 
 #include <stdlib.h>
-#include "../../include/my.h"
+#include "my.h"
 
 static float negverif(float nb)
 {
@@ -27,7 +27,7 @@ static int digit_verif(int digit)
     return digit;
 }
 
-void show_scientist(float nbr, int cmpt)
+static void show_scientist(float nbr, int cmpt)
 {
     float temp = nbr;
 
