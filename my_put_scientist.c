@@ -9,6 +9,21 @@
 #include <stdlib.h>
 #include "include/my.h"
 
+int my_nbrlen(int nbr)
+{
+    int cmpt = 0;
+
+    if (nbr == 0)
+        return 1;
+    if (nbr < 0)
+        nbr = -nbr;
+    while (nbr != 0) {
+        nbr = nbr / 10;
+        cmpt++;
+    }
+    return cmpt;
+}
+
 static char *int_to_char(int nbr)
 {
     int negative = (nbr < 0);
@@ -81,31 +96,17 @@ void show_scientist(float nbr, int cmpt)
     my_put_nbr(cmpt - 1);
 }
 
-int my_nbrlen(int nbr)
-{
-    int cmpt = 0;
-
-    if (nbr == 0)
-        return 1;
-    if (nbr < 0)
-        nbr = -nbr;
-    while (nbr != 0) {
-        nbr = nbr / 10;
-        cmpt++;
-    }
-    return cmpt;
-}
-
 void my_put_scientist(float nbr)
 {
     int cmpt = my_nbrlen(nbr);
     float entier_nbr = (int)nbr;
+    float temp = 0.0;
 
     if (entier_nbr >= 1){
         show_scientist(nbr, cmpt);
     }
     if (nbr <= 1){
-        float temp = nbr;
+        temp = nbr;
         while ((int)temp <= 0){
             cmpt++;
             temp = temp * 10;
