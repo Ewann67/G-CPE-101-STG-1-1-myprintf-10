@@ -9,7 +9,7 @@
 #include <stdlib.h>
 #include "include/my.h"
 
-int my_nbrlen(int nbr)
+static int my_nbrlen(int nbr)
 {
     int cmpt = 0;
 
@@ -119,7 +119,7 @@ void my_put_scientist(float nbr)
 
 int main(void)
 {
-    my_put_scientist(154.233);
+    my_put_scientist(98.0005);
     my_putchar('\n');
-    printf("%e", 154.233);
+    printf("%e", 98.0005);
 }
