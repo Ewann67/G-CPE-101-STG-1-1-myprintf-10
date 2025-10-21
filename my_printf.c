@@ -41,25 +41,40 @@ void handle_float(va_list ap)
 void handle_scientist(va_list ap)
 {
     double d = va_arg(ap, double);
-    my_put_scientist((float)d);
+    my_put_scientist(d);
 }
 
+void handle_scientist_upper(va_list ap)
+{
+    double d = va_arg(ap, double);
+    my_put_scientist_upper(d);
+}
+
+void handle_percent(va_list ap)
+{
+    my_putchar('%');
+}
 void my_printf(const char* str, ...)
 {
- struct arg_list s1[5] = {
+ struct arg_list s1[9] = {
         {'c', handle_char},
         {'s', handle_str},
         {'d', handle_int},
+        {'i', handle_int},
+        {'F',handle_float},
         {'f', handle_float},
-        {'e', handle_scientist}
+        {'e', handle_scientist},
+        {'E', handle_scientist_upper},
+        {'%', handle_percent},
     };
 
     va_list args;
     va_start(args, str);
     for (int i = 0; str[i] != '\0'; i++){
         if (str[i] == '%'){
-            for (int j = 0; j < 5; j++){
-                if (s1[j].arg == str[i + 1]){
+            for (int j = 0; j < 9; j++){
+                //printf("%c", s1[j].arg);
+                if ((char)s1[j].arg == str[i + 1]){
                        s1[j].pf(args);
                         i += 2;
                         break;
@@ -75,5 +90,6 @@ void my_printf(const char* str, ...)
 
 int main(void)
 {
-    my_printf("J'aime %s", "Hitler");
+    my_printf("%e\n", 1.0);
+    printf("%e\n", 1.0);
 }

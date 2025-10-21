@@ -43,5 +43,6 @@ char *int_to_string(int nbr);
 int my_nbrlen(int nbr);
 int my_pow(int nbr, int expo);
 void my_putfloat(double nb);
-void my_put_scientist(float nbr);
+void my_put_scientist(double nbr);
+void my_put_scientist_upper(double nbr);
 #endif

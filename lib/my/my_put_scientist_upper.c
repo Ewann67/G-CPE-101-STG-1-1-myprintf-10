@@ -55,7 +55,7 @@ void my_put_scientist_upper(double nbr)
     if (entier_nbr >= 1){
         show_scientist(nbr, cmpt);
     }
-    if (nbr <= 1){
+    if (nbr < 1){
         temp = nbr;
         for (int i = 0; (int)temp <= 0; i++){
             temp = temp * 10;
