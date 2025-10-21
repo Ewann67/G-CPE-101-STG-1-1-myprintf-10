@@ -5,13 +5,6 @@
 ** print
 */
 
-/*
-** EPITECH PROJECT, 2025
-** printf
-** File description:
-** printf
-*/
-
 #include <stdlib.h>
 #include "my.h"
 

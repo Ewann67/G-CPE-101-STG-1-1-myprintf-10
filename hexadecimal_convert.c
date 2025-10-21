@@ -41,12 +41,3 @@ char *decimal_to_hexa(int nb)
     my_revstr(res);
     return res;
 }
-
-int main(void)
-{
-    printf("%s hexa \n", decimal_to_hexa(12));
-    printf("%s hexa \n", decimal_to_hexa(1));
-    printf("%s hexa \n", decimal_to_hexa(3));
-    printf("%s hexa \n", decimal_to_hexa(10));
-    printf("%a \n", 11.625);
-}

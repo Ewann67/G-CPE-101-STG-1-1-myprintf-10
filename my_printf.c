@@ -62,9 +62,16 @@ static void handle_percent(va_list ap)
     my_putchar('%');
 }
 
+static void handle_hexa(va_list ap)
+{
+    char *hexa = decimal_to_hexa(va_arg(ap, int));
+
+    my_putstr(hexa);
+}
+
 static int show_tag(const char *str, va_list args, int i)
 {
-    struct arg_list s1[9] = {
+    struct arg_list s1[10] = {
         {'c', handle_char},
         {'s', handle_str},
         {'d', handle_int},
@@ -74,9 +81,10 @@ static int show_tag(const char *str, va_list args, int i)
         {'e', handle_scientist},
         {'E', handle_scientist_upper},
         {'%', handle_percent},
+        {'x', handle_hexa},
     };
 
-    for (int j = 0; j < 9; j++){
+    for (int j = 0; j < 10; j++){
         if ((char)s1[j].arg == str[i + 1]){
             s1[j].pf(args);
             return i + 2;
