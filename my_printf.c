@@ -9,7 +9,8 @@
 #include <stdarg.h>
 #include "include/my.h"
 
-struct arg_list {
+struct arg_list
+{
     char arg;
 
     void (*pf)(va_list);
