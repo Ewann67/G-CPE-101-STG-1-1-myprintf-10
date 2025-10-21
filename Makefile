@@ -44,6 +44,7 @@ SRC	=	my_compute_power_rec.c	\
 		my_put_scientist_upper.c	\
 		my_printf.c	\
 		hexadecimal_convert.c	\
+		hexadecimal_convert_char.c	\
 		handle_char.c	\
 		handle_str.c	\
 		handle_int.c	\
