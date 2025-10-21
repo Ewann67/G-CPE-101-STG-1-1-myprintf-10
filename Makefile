@@ -61,3 +61,5 @@ clean:
 
 fclean: clean
 	rm -f libmy.a
+
+re: fclean all
