@@ -5,6 +5,8 @@
 ** my.h_2
 */
 
+#include <stdarg.h>
+
 #ifndef MY_H
     #define MY_H
 void my_putchar(char c);
@@ -47,4 +49,14 @@ void my_put_scientist(double nbr);
 void my_put_scientist_upper(double nbr);
 void my_printf(const char *str, ...);
 char *decimal_to_hexa(int nb);
+char *decimal_to_hexa(int nb);
+void handle_hexa(va_list ap);
+void handle_nothing(va_list ap);
+void handle_percent(va_list ap);
+void handle_scientist_upper(va_list ap);
+void handle_scientist(va_list ap);
+void handle_float(va_list ap);
+void handle_int(va_list ap);
+void handle_str(va_list ap);
+void handle_char(va_list ap);
 #endif

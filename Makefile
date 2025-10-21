@@ -44,6 +44,15 @@ SRC	=	my_compute_power_rec.c	\
 		my_put_scientist_upper.c	\
 		my_printf.c	\
 		hexadecimal_convert.c	\
+		handle_char.c	\
+		handle_str.c	\
+		handle_int.c	\
+		handle_float.c	\
+		handle_scientist.c	\
+		handle_scientist_upper.c	\
+		handle_percent.c	\
+		handle_hexa.c	\
+		handle_nothing.c	\
 
 OBJ	=	$(SRC:.c=.o)
 
