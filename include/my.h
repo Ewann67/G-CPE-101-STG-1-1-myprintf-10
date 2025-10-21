@@ -59,4 +59,6 @@ void handle_float(va_list ap);
 void handle_int(va_list ap);
 void handle_str(va_list ap);
 void handle_char(va_list ap);
+void handle_pointer(va_list ap);
+void my_putaddress(void *ptr);
 #endif

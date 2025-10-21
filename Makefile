@@ -54,6 +54,8 @@ SRC	=	my_compute_power_rec.c	\
 		handle_percent.c	\
 		handle_hexa.c	\
 		handle_nothing.c	\
+		handle_pointer.c	\
+		my_find_pointer_address.c	\
 
 OBJ	=	$(SRC:.c=.o)
 

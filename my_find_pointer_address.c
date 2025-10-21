@@ -33,7 +33,7 @@ void pointer_to_string(void *ptr, char *buffer)
     buffer[index] = '\0';
 }
 
-void my_putadress(void *ptr)
+void my_putaddress(void *ptr)
 {
     char *res = malloc(sizeof(char) * 19);
     int i = 0;
@@ -50,15 +50,4 @@ void my_putadress(void *ptr)
     }
     res[i] = '\0';
     my_putstr(res);
-}
-
-int main(void)
-{
-    int a = 42;
-    char b = 'c';
-
-    my_putadress(&b);
-    my_putchar('\n');
-    printf("%p\n", &b);
-    return 0;
 }
