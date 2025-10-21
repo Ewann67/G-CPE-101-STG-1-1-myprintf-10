@@ -100,9 +100,3 @@ void my_printf(const char *str, ...)
     }
     va_end(args);
 }
-
-int main(void)
-{
-    my_printf("%E\n", 1.0);
-    printf("%E\n", 1.0);
-}
