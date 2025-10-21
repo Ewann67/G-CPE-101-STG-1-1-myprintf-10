@@ -34,27 +34,27 @@ static void show_scientist(float nbr, int cmpt)
     for (int i = 0; i < cmpt - 1; i++){
         nbr = nbr / 10;
     }
-    my_putfloat(nbr + 1e-7f);
+    my_putfloat(nbr);
     my_putstr("e+0");
     my_put_nbr(cmpt - 1);
 }
 
-void my_put_scientist(float nbr)
+void my_put_scientist(double nbr)
 {
     int cmpt = my_nbrlen(nbr);
-    float entier_nbr = (int)nbr;
-    float temp = 0.0;
+    double entier_nbr = (long int)nbr;
+    double temp = 0;
 
     if (entier_nbr >= 1){
         show_scientist(nbr, cmpt);
     }
     if (nbr <= 1){
         temp = nbr;
-        while ((int)temp <= 0){
-            cmpt++;
+        for (int i = 0; (int)temp <= 0; i++){
             temp = temp * 10;
+            cmpt++;
         }
-        my_putfloat(temp + 1e-6f);
+        my_putfloat(temp);
         my_putstr("e-0");
         my_put_nbr(cmpt - 1);
     }
