@@ -45,4 +45,5 @@ int my_pow(int nbr, int expo);
 void my_putfloat(double nb);
 void my_put_scientist(double nbr);
 void my_put_scientist_upper(double nbr);
+void my_printf(const char *str, ...);
 #endif

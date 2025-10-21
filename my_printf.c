@@ -90,6 +90,6 @@ void my_printf(const char* str, ...)
 
 int main(void)
 {
-    my_printf("%e\n", 1.0);
-    printf("%e\n", 1.0);
+    my_printf("%E\n", 1.0);
+    printf("%E\n", 1.0);
 }

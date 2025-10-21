@@ -42,6 +42,7 @@ SRC	=	my_compute_power_rec.c	\
 		my_put_scientist.c	\
 		my_putfloat.c	\
 		my_put_scientist_upper.c	\
+		my_printf.c	\
 
 OBJ	=	$(SRC:.c=.o)
 
@@ -49,8 +50,7 @@ all: exe
 
 exe: $(OBJ)
 	ar rc libmy.a $(OBJ)
-	cp libmy.a ..
-	cp my.h ../../include
+	cp my.h include/
 
 $(OBJ): $(SRC)
 	epiclang -c $(SRC)
