@@ -40,6 +40,8 @@ static void show_scientist(double nbr, long int cmpt)
     }
     my_putfloat(nbr);
     my_putstr("e+");
+    if (cmpt - 1 < 10)
+        my_putchar('0');
     my_put_nbr(cmpt - 1);
 }
 
