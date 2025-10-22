@@ -5,10 +5,11 @@
 ** printf
 */
 
+#include <stdio.h>
 #include <stdlib.h>
 #include "my.h"
 
-static float negverif(float nb)
+static double negverif(double nb)
 {
     if (nb < 0.0f){
         nb = -nb;
@@ -17,7 +18,7 @@ static float negverif(float nb)
     return nb;
 }
 
-static int digit_verif(int digit)
+static long int digit_verif(long int digit)
 {
     if (digit < 0)
         digit = 0;
@@ -27,21 +28,24 @@ static int digit_verif(int digit)
     return digit;
 }
 
-static void show_scientist(float nbr, int cmpt)
+static void show_scientist(double nbr, long int cmpt)
 {
-    float temp = nbr;
+    double temp = nbr;
 
-    for (int i = 0; i < cmpt - 1; i++){
+    printf("cmpt: %ld\n", cmpt);
+    if (my_nbrlen(nbr) < 8)
+        nbr -= 1e-6f;
+    for (long int i = 0; i < cmpt - 1; i++){
         nbr = nbr / 10;
     }
     my_putfloat(nbr);
-    my_putstr("e+0");
+    my_putstr("e+");
     my_put_nbr(cmpt - 1);
 }
 
 void my_put_scientist(double nbr)
 {
-    int cmpt = my_nbrlen(nbr);
+    long int cmpt = my_nbrlen((long int)nbr);
     double entier_nbr = (long int)nbr;
     double temp = 0;
 
@@ -50,12 +54,14 @@ void my_put_scientist(double nbr)
     }
     if (nbr < 1){
         temp = nbr;
-        for (int i = 0; (int)temp <= 0; i++){
+        for (int i = 0; (long int)temp <= 0; i++){
             temp = temp * 10;
             cmpt++;
         }
         my_putfloat(temp);
-        my_putstr("e-0");
+        my_putstr("e-");
+        if (cmpt - 1 < 10)
+            my_putchar('0');
         my_put_nbr(cmpt - 1);
     }
 }

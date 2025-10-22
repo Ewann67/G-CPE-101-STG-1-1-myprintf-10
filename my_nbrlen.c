@@ -5,9 +5,9 @@
 ** nbrlen
 */
 
-int my_nbrlen(int nbr)
+int my_nbrlen(long int nbr)
 {
-    int cmpt = 0;
+    long int cmpt = 0;
 
     if (nbr == 0)
         return 1;
