@@ -28,19 +28,6 @@ static int digit_verif(int digit)
     return digit;
 }
 
-static int frac_cmpt(double nb)
-{
-    int cmpt = 0;
-
-    while ((long int)nb != nb){
-        nb *= 10;
-        cmpt++;
-    }
-    if (cmpt == 13)
-        cmpt = 6;
-    return cmpt;
-}
-
 void my_putfloat(double nb)
 {
     int precision = 6;

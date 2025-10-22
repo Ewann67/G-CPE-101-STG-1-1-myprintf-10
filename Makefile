@@ -41,6 +41,7 @@ SRC	=	my_compute_power_rec.c	\
 		my_nbrlen.c	\
 		my_put_scientist.c	\
 		my_putfloat.c	\
+		frac_cmpt.c	\
 		my_put_scientist_upper.c	\
 		my_printf.c	\
 		hexadecimal_convert.c	\
