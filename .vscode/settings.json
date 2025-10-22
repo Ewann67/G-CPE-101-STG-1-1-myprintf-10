@@ -1,7 +1,0 @@
-{
-    "files.associations": {
-        "stdio.h": "c",
-        "my.h": "c",
-        "cstdio": "c"
-    }
-}
