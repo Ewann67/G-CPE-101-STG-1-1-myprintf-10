@@ -32,14 +32,13 @@ static void show_scientist(double nbr, long int cmpt)
 {
     double temp = nbr;
 
-    printf("cmpt: %ld\n", cmpt);
-    if (my_nbrlen(nbr) < 8)
+    if (my_nbrlen(nbr) < 8  && my_nbrlen(nbr) > 1)
         nbr -= 1e-6f;
     for (long int i = 0; i < cmpt - 1; i++){
         nbr = nbr / 10;
     }
     my_putfloat(nbr);
-    my_putstr("e1234567+");
+    my_putstr("e+");
     if (cmpt - 1 < 10)
         my_putchar('0');
     my_put_nbr(cmpt - 1);

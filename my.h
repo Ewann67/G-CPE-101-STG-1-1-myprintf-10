@@ -9,6 +9,16 @@
 
 #ifndef MY_H
     #define MY_H
+struct arg_list {
+    double nbr;
+    char str[4];
+    int expo;
+};
+struct float_list {
+    char neg;
+    long int entier;
+    long int frac;
+};
 void my_putchar(char c);
 int my_isneg(int nb);
 int my_put_nbr(long int nb);
@@ -64,4 +74,6 @@ void handle_pointer(va_list ap);
 void my_putaddress(void *ptr);
 void handle_unsigned(va_list ap);
 int my_put_unsigned_nbr(unsigned int nb);
+struct arg_list my_return_scientist(double nbr);
+struct float_list my_return_float(double nb);
 #endif

@@ -59,6 +59,8 @@ SRC	=	my_compute_power_rec.c	\
 		handle_unsigned.c	\
 		my_find_pointer_address.c	\
 		my_put_unsigned_nbr.c	\
+		my_retscientist.c	\
+		my_retfloat.c	\
 
 OBJ	=	$(SRC:.c=.o)
 

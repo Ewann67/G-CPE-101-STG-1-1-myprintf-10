@@ -9,14 +9,14 @@
 #include <stdarg.h>
 #include "include/my.h"
 
-struct arg_list
+struct arg_list1
 {
     char arg;
 
     void (*pf)(va_list);
 };
 
-static const struct arg_list s1[13] = {
+static const struct arg_list1 s1[13] = {
     {'c', handle_char},
     {'s', handle_str},
     {'d', handle_int},
