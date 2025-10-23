@@ -69,4 +69,3 @@ void my_shortest(double nb)
         shortest_decimal_branch(nb, &fl, str);
     }
 }
-
