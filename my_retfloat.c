@@ -25,7 +25,6 @@ struct float_list my_return_float(double nb)
     if (frac < 0.0)
         frac = -frac;
     scaled = frac * my_pow(10, precision);
-    printf("%f", scaled);
     out.frac = scaled + 0.5;
     return out;
 }
