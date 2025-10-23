@@ -44,7 +44,7 @@ static void show_scientist(double nbr, long int cmpt)
     my_put_nbr(cmpt - 1);
 }
 
-void my_put_scientist(double nbr)
+void my_put_scientist_upper(double nbr)
 {
     long int cmpt = my_nbrlen((long int)nbr);
     double entier_nbr = (long int)nbr;

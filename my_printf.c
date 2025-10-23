@@ -7,7 +7,7 @@
 
 #include <stdio.h>
 #include <stdarg.h>
-#include "include/my.h"
+#include "my.h"
 
 struct arg_list1
 {
@@ -16,7 +16,7 @@ struct arg_list1
     void (*pf)(va_list);
 };
 
-static const struct arg_list1 s1[13] = {
+static const struct arg_list1 s1[14] = {
     {'c', handle_char},
     {'s', handle_str},
     {'d', handle_int},
@@ -30,11 +30,12 @@ static const struct arg_list1 s1[13] = {
     {'n', handle_nothing},
     {'p', handle_pointer},
     {'u', handle_unsigned},
+    {'g', handle_shortest}
 };
 
 static int show_tag(const char *str, va_list args, int i)
 {
-    for (int j = 0; j < 13; j++){
+    for (int j = 0; j < 14; j++){
         if ((char)s1[j].arg == str[i + 1]){
             s1[j].pf(args);
             return i + 2;

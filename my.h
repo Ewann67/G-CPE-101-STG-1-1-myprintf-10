@@ -73,7 +73,10 @@ void handle_char(va_list ap);
 void handle_pointer(va_list ap);
 void my_putaddress(void *ptr);
 void handle_unsigned(va_list ap);
+void handle_shortest(va_list ap);
 int my_put_unsigned_nbr(unsigned int nb);
 struct arg_list my_return_scientist(double nbr);
 struct float_list my_return_float(double nb);
+long int zero_killer(int nb);
+void my_shortest(double nb);
 #endif
