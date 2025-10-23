@@ -16,7 +16,7 @@ struct arg_list1
     void (*pf)(va_list);
 };
 
-static const struct arg_list1 s1[14] = {
+static const struct arg_list1 s1[15] = {
     {'c', handle_char},
     {'s', handle_str},
     {'d', handle_int},
@@ -30,12 +30,13 @@ static const struct arg_list1 s1[14] = {
     {'n', handle_nothing},
     {'p', handle_pointer},
     {'u', handle_unsigned},
-    {'g', handle_shortest}
+    {'g', handle_shortest},
+    {'a', handle_float_to_hexa},
 };
 
 static int show_tag(const char *str, va_list args, int i)
 {
-    for (int j = 0; j < 14; j++){
+    for (int j = 0; j < 15; j++){
         if ((char)s1[j].arg == str[i + 1]){
             s1[j].pf(args);
             return i + 2;

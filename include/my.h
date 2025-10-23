@@ -85,4 +85,5 @@ char *find_exponent_str(double nb);
 char *find_mantissa(double nb);
 char *float_to_hexa(char *binary);
 void flag_a(double nb);
+void handle_float_to_hexa(va_list ap);
 #endif
