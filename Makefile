@@ -64,6 +64,9 @@ SRC	=	my_compute_power_rec.c	\
 		zero_killer.c	\
 		my_shortest.c	\
 		handle_shortest.c	\
+		float_to_binary.c	\
+		float_to_hexa.c	\
+		flag_a.c	\
 
 OBJ	=	$(SRC:.c=.o)
 

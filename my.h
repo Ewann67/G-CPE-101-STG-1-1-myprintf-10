@@ -79,4 +79,10 @@ struct arg_list my_return_scientist(double nbr);
 struct float_list my_return_float(double nb);
 long int zero_killer(int nb);
 void my_shortest(double nb);
+char *move_dot(double nb);
+int find_exponent_int(double nb);
+char *find_exponent_str(double nb);
+char *find_mantissa(double nb);
+char *float_to_hexa(char *binary);
+void flag_a(double nb);
 #endif
