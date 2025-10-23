@@ -50,9 +50,3 @@ char *decimal_to_hexa(int nb)
     my_revstr(res);
     return res;
 }
-
-int main(void)
-{
-    printf("%s\n", decimal_to_hexa(0));
-    printf("%x\n", 0);
-}
