@@ -60,13 +60,11 @@ struct arg_list show_scientist_inferior(double nbr, long int cmpt)
     }
     s1.nbr = temp;
     s1.str[0] = 'e';
-    s1.str[1] = '-';
-    if (cmpt - 1 < 10){
-        s1.str[2] = '0';
-        s1.str[3] = '\0';
-    } else
-        s1.str[2] = '\0';
-    s1.expo = cmpt - 1;
+    if (cmpt - 1 < 10)
+        s1.str[1] = '\0';
+    else
+        s1.str[1] = '\0';
+    s1.expo = (cmpt - 1) * -1;
     return s1;
 }
 

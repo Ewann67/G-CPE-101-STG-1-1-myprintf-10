@@ -44,25 +44,35 @@ static void show_scientist(double nbr, long int cmpt)
     my_put_nbr(cmpt - 1);
 }
 
+static void show_scientist_small_upper(double nbr, long int cmpt)
+{
+    double temp = nbr;
+
+    temp = nbr;
+    for (int i = 0; (long int)temp <= 0; i++){
+        temp = temp * 10;
+        cmpt++;
+    }
+    my_putfloat(temp);
+    my_putstr("E-");
+    if (cmpt - 1 < 10)
+        my_putchar('0');
+    my_put_nbr(cmpt - 1);
+}
+
 void my_put_scientist_upper(double nbr)
 {
     long int cmpt = my_nbrlen((long int)nbr);
     double entier_nbr = (long int)nbr;
     double temp = 0;
 
-    if (entier_nbr >= 1){
-        show_scientist(nbr, cmpt);
+    if (nbr < 0) {
+        my_putfloat(nbr);
+        return;
     }
+    if (entier_nbr >= 1)
+        show_scientist(nbr, cmpt);
     if (nbr < 1){
-        temp = nbr;
-        for (int i = 0; (long int)temp <= 0; i++){
-            temp = temp * 10;
-            cmpt++;
-        }
-        my_putfloat(temp);
-        my_putstr("E-");
-        if (cmpt - 1 < 10)
-            my_putchar('0');
-        my_put_nbr(cmpt - 1);
+        show_scientist_small_upper(nbr, cmpt);
     }
 }
