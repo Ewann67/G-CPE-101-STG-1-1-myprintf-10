@@ -6,21 +6,17 @@
 */
 
 #include <unistd.h>
+#include "my.h"
 
-static void my_putchar5(char c)
-{
-    write(1, &c, 1);
-}
-
-int my_put_nbr(int nb)
+int my_put_nbr(long int nb)
 {
     if (nb < 0) {
-        my_putchar5('-');
+        my_putchar('-');
         nb = nb * -1;
     }
     if (nb >= 10) {
         my_put_nbr(nb / 10);
     }
-    my_putchar5((nb % 10) + '0');
+    my_putchar((nb % 10) + '0');
     return 0;
 }

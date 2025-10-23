@@ -11,7 +11,7 @@
     #define MY_H
 void my_putchar(char c);
 int my_isneg(int nb);
-int my_put_nbr(int nb);
+int my_put_nbr(long int nb);
 void my_swap(int *a, int *b);
 int my_putstr(char const *str);
 int my_strlen(char const *str);
@@ -62,4 +62,6 @@ void handle_str(va_list ap);
 void handle_char(va_list ap);
 void handle_pointer(va_list ap);
 void my_putaddress(void *ptr);
+void handle_unsigned(va_list ap);
+int my_put_unsigned_nbr(unsigned int nb);
 #endif
