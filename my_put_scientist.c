@@ -32,7 +32,7 @@ static void show_scientist(double nbr, long int cmpt)
 {
     double temp = nbr;
 
-    if (my_nbrlen(nbr) < 8  && my_nbrlen(nbr) > 1)
+    if (my_nbrlen(nbr) < 8 && my_nbrlen(nbr) > 1)
         nbr -= 1e-6f;
     for (long int i = 0; i < cmpt - 1; i++){
         nbr = nbr / 10;
