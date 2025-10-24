@@ -7,7 +7,7 @@
 
 #include "my.h"
 #include <stdarg.h>
-
+#include <stdio.h>
 struct arg_list1
 {
     char arg;
@@ -37,14 +37,31 @@ static const struct arg_list1 s1[16] = {
     {'g', handle_shortest},
     {'a', handle_float_to_hexa},
 };
+int show_plus(const char *str, va_list args)
+{
+    int i = 0;
+    int nb = va_arg(args, int);
 
-static const struct arg_list2 s2[1] = {
+    for (; str[i] != 'd' || str[i] == '\0'; i++);
+    if (nb > 0 && str[i] == 'd') {
+        my_putchar('+');
+        my_put_nbr(nb);
+        return 3;
+    }
+    if (nb < 0 && str[i] == 'd') {
+        my_put_nbr(nb);
+        return 3;
+    }
+    return 0;
+}
+
+static const struct arg_list2 s2[2] = {
     {'-', nb_to_left},
+    {'+', show_plus},
 };
-
 int show_tag(const char *str, va_list args, int i)
 {
-    for (int j = 0; j < 1; j++) {
+    for (int j = 0; j < 2; j++) {
         if ((char)s2[j].arg == str[i + 1])
             return s2[j].pf(str, args);
     }

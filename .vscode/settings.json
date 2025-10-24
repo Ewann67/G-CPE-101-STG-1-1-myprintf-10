@@ -1,6 +1,5 @@
 {
     "files.associations": {
-        "my.h": "c",
-        "stdio.h": "c"
+        "sstream": "c"
     }
 }
