@@ -71,6 +71,8 @@ SRC	=	my_compute_power_rec.c	\
 		handle_float_to_hexa.c 	\
 		hexadecimal_convert_upper.c	\
 		handle_hexa_upper.c	\
+		nb_to_left.c	\
+		show_tag.c	\
 
 OBJ	=	$(SRC:.c=.o)
 

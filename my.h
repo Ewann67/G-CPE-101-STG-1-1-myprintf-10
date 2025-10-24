@@ -89,4 +89,6 @@ void flag_a(double nb);
 void handle_float_to_hexa(va_list ap);
 char *decimal_to_hexa_upper(int nb);
 void handle_hexa_upper(va_list ap);
+int nb_to_left(const char *str, va_list arg);
+int show_tag(const char *str, va_list args, int i);
 #endif
