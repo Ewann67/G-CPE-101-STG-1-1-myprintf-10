@@ -84,7 +84,7 @@ int show_tag(const char *str, va_list args, int i)
         if ((char)s2[j].arg == str[i + 1])
             return s2[j].pf(str, args);
     }
-    for (int j = 0; j < 15; j++){
+    for (int j = 0; j < 16; j++){
         if ((char)s1[j].arg == str[i + 1]){
             s1[j].pf(args);
             return i + 2;
