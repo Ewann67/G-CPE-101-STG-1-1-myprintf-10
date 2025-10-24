@@ -34,7 +34,6 @@ int nb_to_left(const char *str, va_list arg)
     }
     nbr[i + 1] = '\0';
     deca = my_getnbr(nbr);
-    j += show_tag(str, arg, j - 1);
     for (int z = 0; z < deca; z++)
         my_putchar(' ');
     return j;

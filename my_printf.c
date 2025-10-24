@@ -15,8 +15,11 @@ void my_printf(const char *str, ...)
 
     va_start(args, str);
     for (int i = 0; str[i] != '\0'; i++){
-        if (str[i] == '%')
+        if (str[i] == '%') {
             i = show_tag(str, args, i);
+            i--;
+            continue;
+        }
         if (str[i] == '\0')
             break;
         my_putchar(str[i]);
