@@ -31,22 +31,20 @@ char *decimal_to_hexa(int nb)
 {
     char *res = malloc(sizeof(char) * 9);
     int i = 0;
-    int is_negative = 0;
+    unsigned int n = (unsigned int)nb;
 
-    is_negative = hexa_if_inf_zero(nb, is_negative);
-    if (nb == 0) {
+    if (n == 0) {
         res = "0";
         return res;
     }
-    for (int b; nb != 0; i++) {
-        b = nb % 16;
+    for (int b = 0; n != 0; i++) {
+        b = n % 16;
         if (b >= 0 && b <= 9)
             res[i] = '0' + b;
         if (b >= 10 && b <= 15)
             res[i] = 'a' + (b - 10);
-        nb = nb / 16;
+        n = n / 16;
     }
-    i = add_negative_symb(is_negative, res, i);
     my_revstr(res);
     return res;
 }

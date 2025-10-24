@@ -86,4 +86,6 @@ char *find_mantissa(double nb);
 char *float_to_hexa(char *binary);
 void flag_a(double nb);
 void handle_float_to_hexa(va_list ap);
+char *decimal_to_hexa_upper(int nb);
+void handle_hexa_upper(va_list ap);
 #endif
