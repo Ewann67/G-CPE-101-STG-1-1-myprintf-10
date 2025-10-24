@@ -25,6 +25,7 @@ SRC	=	my_compute_power_rec.c	\
 		my_str_isalpha.c	\
 		my_str_islower.c	\
 		my_str_isnum.c	\
+		my_isnumeric.c	\
 		my_str_isprintable.c	\
 		my_str_isupper.c	\
 		my_strlen.c	\
