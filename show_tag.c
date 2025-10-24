@@ -43,25 +43,44 @@ int show_plus(const char *str, va_list args)
     int nb = va_arg(args, int);
 
     for (; str[i] != 'd' || str[i] == '\0'; i++);
-    if (nb > 0 && str[i] == 'd') {
+    if (nb > 0 && str[i] == 'd' || nb > 0 && str[i] == 'i') {
         my_putchar('+');
         my_put_nbr(nb);
         return 3;
     }
-    if (nb < 0 && str[i] == 'd') {
+    if (nb < 0 && str[i] == 'd' || nb < 0 && str[i] == 'i') {
         my_put_nbr(nb);
         return 3;
     }
     return 0;
 }
 
-static const struct arg_list2 s2[2] = {
+int show_space(const char *str, va_list args)
+{
+    int i = 0;
+    int nb = va_arg(args, int);
+
+    for (; str[i] != ' ' || str[i] == '\0'; i++);
+    if (nb > 0 && str[i + 1] == 'd' || nb > 0 && str[i + 1] == 'i') {
+        my_putchar(' ');
+        my_put_nbr(nb);
+        return 3;
+    }
+    if (nb < 0 && str[i + 1] == 'd' || nb < 0 && str[i + 1] == 'i') {
+        my_put_nbr(nb);
+        return 3;
+    }
+    return 0;
+}
+
+static const struct arg_list2 s2[3] = {
     {'-', nb_to_left},
     {'+', show_plus},
+    {' ', show_space},
 };
 int show_tag(const char *str, va_list args, int i)
 {
-    for (int j = 0; j < 2; j++) {
+    for (int j = 0; j < 3; j++) {
         if ((char)s2[j].arg == str[i + 1])
             return s2[j].pf(str, args);
     }
