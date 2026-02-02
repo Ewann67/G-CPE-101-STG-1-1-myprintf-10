@@ -35,6 +35,7 @@ void my_putfloat(double nb)
     int digit = 0;
     int cmpt = frac_cmpt(nb + 1);
 
+
     nb = negverif(nb);
     my_put_nbr((int)nb);
     my_putchar('.');

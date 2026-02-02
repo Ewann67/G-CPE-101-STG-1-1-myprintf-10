@@ -19,6 +19,7 @@ struct arg_list2
     char arg;
     int (*pf)(const char *, va_list);
 };
+
 static const struct arg_list1 s1[16] = {
     {'c', handle_char},
     {'s', handle_str},
@@ -78,6 +79,7 @@ static const struct arg_list2 s2[3] = {
     {'+', show_plus},
     {' ', show_space},
 };
+
 int show_tag(const char *str, va_list args, int i)
 {
     for (int j = 0; j < 3; j++) {
